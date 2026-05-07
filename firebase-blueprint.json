@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "House": {
+      "title": "House",
+      "description": "A luxury house available for rental",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "location": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "isAvailable": { "type": "boolean" },
+        "bedrooms": { "type": "number" },
+        "bathrooms": { "type": "number" },
+        "sqft": { "type": "number" },
+        "amenities": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["name", "price", "imageUrl", "isAvailable"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "A rental booking for a house",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "houseId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "startDate": { "type": "string", "format": "date" },
+        "endDate": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled"] },
+        "totalPrice": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["houseId", "userName", "userEmail", "startDate", "endDate", "status"]
+    },
+    "User": {
+      "title": "User",
+      "description": "An application user with role",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "customer"] }
+      },
+      "required": ["uid", "email", "role"]
+    }
+  },
+  "firestore": {
+    "/houses/{houseId}": {
+      "schema": "House",
+      "description": "Collection of available houses"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "User rental bookings"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile and role information"
+    }
+  }
+}
